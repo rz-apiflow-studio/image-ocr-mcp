@@ -1,0 +1,39 @@
+name: Deploy to Apify
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install --no-cache-dir -r requirements.txt pytest pytest-asyncio
+
+      - name: Run automated test suite
+        run: |
+          pytest -v
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Push Actor to Apify
+        uses: apify/push-actor-action@v1
+        with:
+          apify_token: ${{ secrets.APIFY_TOKEN }}

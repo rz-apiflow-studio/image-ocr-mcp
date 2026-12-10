@@ -1,0 +1,70 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "source": { "type": "string", "description": "Source URL or base64:// identifier" },
+      "filename": { "type": "string", "description": "Resolved image filename" },
+      "status": {
+        "type": "string",
+        "enum": ["ok", "warning_empty", "error"],
+        "description": "Processing outcome"
+      },
+      "text": { "type": "string", "description": "Raw extracted OCR text" },
+      "markdown": { "type": "string", "description": "Clean LLM-ready Markdown output" },
+      "barcodes": {
+        "type": "array",
+        "description": "Decoded QR codes and barcodes",
+        "items": {
+          "type": "object",
+          "properties": {
+            "type": { "type": "string" },
+            "data": { "type": "string" }
+          }
+        }
+      },
+      "receipt": {
+        "type": ["object", "null"],
+        "description": "Optional heuristic receipt/invoice structured extraction"
+      },
+      "metadata": {
+        "type": "object",
+        "properties": {
+          "format": { "type": "string" },
+          "width": { "type": "integer" },
+          "height": { "type": "integer" },
+          "wasResized": { "type": "boolean" },
+          "languages": { "type": "string" },
+          "averageConfidence": { "type": ["number", "null"] },
+          "charCount": { "type": "integer" },
+          "wordCount": { "type": "integer" },
+          "lineCount": { "type": "integer" },
+          "barcodeCount": { "type": "integer" },
+          "warnings": { "type": "array", "items": { "type": "string" } },
+          "processingMs": { "type": "integer" }
+        }
+      },
+      "error": { "type": ["string", "null"] }
+    },
+    "required": ["source", "filename", "status", "text", "markdown", "barcodes", "metadata"]
+  },
+  "views": {
+    "overview": {
+      "title": "OCR Extraction Overview",
+      "transformation": {
+        "fields": ["filename", "status", "barcodes", "metadata", "error"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "filename": { "label": "Filename", "format": "text" },
+          "status": { "label": "Status", "format": "text" },
+          "barcodes": { "label": "Barcodes", "format": "array" },
+          "metadata": { "label": "Metadata", "format": "object" },
+          "error": { "label": "Error", "format": "text" }
+        }
+      }
+    }
+  }
+}

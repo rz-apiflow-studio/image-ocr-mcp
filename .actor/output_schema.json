@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Image OCR, Receipt & Barcode Output",
+  "description": "Extracted OCR text, clean Markdown, confidence score, decoded QR/barcodes, optional heuristic receipt/invoice JSON, and image metadata.",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "OCR Results Dataset",
+      "description": "Default dataset containing all processed image OCR and barcode extraction records in JSON format.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

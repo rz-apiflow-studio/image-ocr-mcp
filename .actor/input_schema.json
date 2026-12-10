@@ -1,0 +1,58 @@
+{
+  "title": "Image OCR, Receipt/Invoice & QR/Barcode Extractor Input",
+  "description": "Provide public image URLs and/or Base64-encoded inline images (PNG, JPEG, WebP, BMP, TIFF, GIF; max 20 MB each) for multi-language OCR, QR/barcode decoding, and optional heuristic receipt/invoice extraction.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "Image URLs",
+      "type": "array",
+      "description": "List of public HTTP/HTTPS URLs pointing to PNG, JPEG, WebP, BMP, TIFF, or GIF images (max 20 MB each).",
+      "editor": "stringList",
+      "prefill": [],
+      "items": {
+        "type": "string"
+      }
+    },
+    "images": {
+      "title": "Inline Base64 Images",
+      "type": "array",
+      "description": "Optional list of inline Base64-encoded images. Each item is an object with 'filename' and 'base64' (raw or data URI). Max 20 MB decoded.",
+      "editor": "json",
+      "default": []
+    },
+    "languages": {
+      "title": "OCR Languages",
+      "type": "string",
+      "description": "Tesseract language code(s) separated by '+' (supported: eng, chi_sim, deu, fra, spa, por, ita, jpn, kor, rus). Example: 'eng' or 'eng+chi_sim'.",
+      "editor": "textfield",
+      "default": "eng"
+    },
+    "enableBarcode": {
+      "title": "Decode QR Codes & Barcodes",
+      "type": "boolean",
+      "description": "Automatically decode QR codes, EAN-13, UPC-A, Code128, and other barcodes via zbar.",
+      "default": true
+    },
+    "extractReceipt": {
+      "title": "Heuristic Receipt/Invoice Extraction",
+      "type": "boolean",
+      "description": "Run heuristic regex/rule extraction for vendor, date, invoiceNumber, currency, subtotal, tax, total, and lineItems (includes explicit heuristic disclaimer).",
+      "default": false
+    },
+    "autoPreprocess": {
+      "title": "Auto Contrast & Grayscale Preprocessing",
+      "type": "boolean",
+      "description": "Apply lightweight Pillow grayscale + autocontrast preprocessing before OCR to improve accuracy on photos and scans.",
+      "default": true
+    },
+    "timeoutSeconds": {
+      "title": "Download Timeout (seconds)",
+      "type": "integer",
+      "description": "HTTP timeout in seconds when downloading external image URLs.",
+      "default": 20,
+      "minimum": 5,
+      "maximum": 60
+    }
+  }
+}
