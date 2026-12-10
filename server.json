@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.github.rz-apiflow-studio/image-ocr-mcp",
+  "title": "Image OCR, Receipt/Invoice & QR/Barcode Extractor MCP",
+  "description": "Local Tesseract 5 Fast OCR (10 languages), QR/barcode decoding (zbar), and heuristic receipt/invoice field extraction MCP server.",
+  "repository": {
+    "url": "https://github.com/rz-apiflow-studio/image-ocr-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "transportType": "streamable-http",
+      "url": "https://apiflow-studio--image-ocr-mcp.apify.actor/mcp"
+    }
+  ]
+}
