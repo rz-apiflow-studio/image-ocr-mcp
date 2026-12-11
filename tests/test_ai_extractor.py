@@ -377,11 +377,8 @@ async def test_standby_server_ai_mode_params_and_validation() -> None:
 
 
 def test_input_schema_marks_gemini_api_key_is_secret() -> None:
-    schema = json.loads(
-        Path("/Users/zhanglunqi/Antigravity/AutoStudio/actors/image-ocr-mcp/.actor/input_schema.json").read_text(
-            encoding="utf-8"
-        )
-    )
+    schema_path = Path(__file__).resolve().parents[1] / ".actor" / "input_schema.json"
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
     props = schema["properties"]
     assert props["aiStructuredMode"]["default"] is False
     assert props["geminiApiKey"]["isSecret"] is True
