@@ -13,7 +13,7 @@ from PIL import Image
 
 from .models import OcrBaseError, normalize_ocr_text
 
-GEMINI_MODEL = "gemini-2.5-flash"
+GEMINI_MODEL = "gemini-flash-latest"
 GEMINI_ENDPOINT = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
 AI_MAX_LONG_EDGE_PX = 1600
 AI_JPEG_QUALITY = 85

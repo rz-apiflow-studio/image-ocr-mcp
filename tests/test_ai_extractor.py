@@ -190,7 +190,7 @@ async def test_pipeline_managed_pro_mode_charges_only_ai_extraction(
         "src.pipeline.extract_with_gemini_sync",
         lambda _img, api_key, languages="eng": {
             "extractionMode": "ai_gemini_flash",
-            "model": "gemini-2.5-flash",
+            "model": "gemini-flash-latest",
             "markdown": _SAMPLE_AI_JSON["markdown"],
             "documentType": "receipt",
             "structuredData": _SAMPLE_AI_JSON["structuredData"],
@@ -236,7 +236,7 @@ async def test_pipeline_byok_pro_mode_charges_only_image_processed(
         used_keys.append(api_key)
         return {
             "extractionMode": "ai_gemini_flash",
-            "model": "gemini-2.5-flash",
+            "model": "gemini-flash-latest",
             "markdown": "Invoice #99 Total $50.00",
             "documentType": "invoice",
             "structuredData": {"total": 50.0, "lineItems": [], "tables": []},
