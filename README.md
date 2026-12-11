@@ -1,5 +1,7 @@
 # Image OCR, Receipt/Invoice & QR/Barcode Extractor MCP
 
+[![Glama MCP Server](https://glama.ai/mcp/servers/rz-apiflow-studio/image-ocr-mcp/badge)](https://glama.ai/mcp/servers/rz-apiflow-studio/image-ocr-mcp)
+
 Extract clean **Image to Text (OCR)** across 10 languages, decode **QR Codes & Barcodes**, and run optional **Receipt/Invoice** structured extraction from public URLs or Base64 images — available in **Batch mode** and real-time **Standby HTTP / MCP (Model Context Protocol)** mode.
 
 Engineered with **Tesseract Fast (`tessdata_fast`)** + **libzbar0** + **Pillow** (zero OpenCV bloat, `OMP_THREAD_LIMIT=1`) to run reliably inside **512 MB RAM** with built-in **IP-pinned SSRF protection** and **25MP decompression-bomb guards**.
