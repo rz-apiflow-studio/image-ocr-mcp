@@ -17,6 +17,10 @@ Engineered with **Tesseract Fast (`tessdata_fast`)** + **libzbar0** + **Pillow**
 - **Heuristic Receipt & Invoice Extractor (`extractReceipt: true`)**:
   - Extracts `vendor`, `date`, `invoiceNumber`, `currency`, `subtotal`, `tax`, `total`, and `lineItems` directly from OCR text.
   - Explicitly includes `extractionMode: "heuristic"` and a `disclaimer` field for transparent downstream workflows.
+- **Pro AI Multimodal Mode (`aiStructuredMode: true` — Gemini 2.5 Flash)**:
+  - Optional high-accuracy multimodal extraction for **handwriting**, **complex multi-column tables**, **skewed receipts**, and **invoices**.
+  - Returns `documentType` (`receipt`, `invoice`, `form`, `table`, `handwritten`, `general`), clean `markdown`, and structured `structuredData` (`vendor`, `date`, `invoiceNumber`, `currency`, `subtotal`, `tax`, `total`, `lineItems`, `tables`) with `extractionMode: "ai_gemini_flash"`.
+  - **Dual-Key & Automatic Fallback**: Use our managed Pro AI key (`$0.02/image`, zero setup) OR bring your own `geminiApiKey` (BYOK, standard `$0.005/image`). If Gemini ever rate-limits or times out, the Actor automatically degrades to local Tesseract OCR with **$0 AI surcharge**.
 - **Dual Input Modes**: Public **HTTP/HTTPS URLs** or inline **Base64** payloads (PNG, JPEG, WebP, BMP, TIFF, GIF; up to 20 MB each).
 - **Dual Runtime: Batch + Standby HTTP / MCP**:
   - **Batch Mode**: Process lists of URLs and Base64 images into an Apify Dataset.
@@ -64,6 +68,9 @@ Engineered with **Tesseract Fast (`tessdata_fast`)** + **libzbar0** + **Pillow**
 
 ## Transparent Pay-Per-Event (PPE) Pricing
 
-- **`apify-actor-start`**: Standard platform startup event.
-- **`image-processed`**: Charged once per **successfully processed image** (`status: "ok"`).
-- **Zero-Charge Guarantee**: Corrupted images, decompression bombs, SSRF-blocked URLs, failed downloads, and empty images incur **$0** `image-processed` charges.
+- **`apify-actor-start`**: Standard platform startup event (`$0.001`).
+- **`image-processed`**: `$0.005` per successfully processed image in Standard local Tesseract OCR mode or BYOK (`geminiApiKey`) mode.
+- **`ai-extraction` (Pro AI Mode)**: `$0.02` per image when `aiStructuredMode: true` succeeds using our managed Gemini 2.5 Flash key (replaces `image-processed` — **never double-charged**).
+- **Zero-Charge & Graceful Fallback Guarantee**:
+  - If Gemini Pro Mode hits a timeout, 429, or 5xx, it automatically falls back to local Tesseract OCR and charges only `$0.005` (`image-processed`), **never `$0.02`**.
+  - Corrupted images, decompression bombs, SSRF-blocked URLs, failed downloads, and empty images incur **$0** processing charges.

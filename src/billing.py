@@ -1,4 +1,4 @@
-"""Apify Pay-Per-Event (PPE) billing helper with zero-charge guarantee on errors/bombs/SSRF/empty."""
+"""Apify Pay-Per-Event (PPE) billing helper with dual-tier standard/Pro billing & zero-charge error guarantee."""
 
 from __future__ import annotations
 
@@ -12,11 +12,14 @@ ChargeCallable = Callable[..., Awaitable[Any]]
 
 
 class BillingManager:
-    """Wraps Apify Actor.charge() for `image-processed`.
+    """Wraps Apify Actor.charge() for `image-processed` and managed Pro `ai-extraction`.
 
     - `charge_actor_start()` is a safe no-op by default because Apify's built-in
       `apify-actor-start` charges startup automatically (prevents double-charging).
-    - `image-processed` is charged ONLY when `result["status"] == "ok"`.
+    - Managed Pro AI mode (`aiExtractionUsed=True` and `aiBillingTier="managed"`):
+      charges 1 `ai-extraction` ($0.02) ONLY (does NOT also charge `image-processed`).
+    - Standard OCR, BYOK AI mode (`aiBillingTier="byok"`), or graceful fallback to local OCR:
+      charges 1 `image-processed` ($0.005) when `status == "ok"`.
     - Errors, corrupt images, decompression bombs, SSRF blocks, and empty images incur 0 charge.
     """
 
@@ -46,9 +49,16 @@ class BillingManager:
         return await self._charge("actor-start", count=1)
 
     async def charge_for_result(self, result: dict[str, Any]) -> dict[str, int]:
-        """Charge 1 `image-processed` event ONLY when extraction succeeded (`status == 'ok'`)."""
+        """Apply dual-tier PPE billing based on outcome and AI billing tier."""
         if result.get("status") != "ok":
             return {}
+
+        metadata = result.get("metadata") or {}
+        if metadata.get("aiExtractionUsed") is True and metadata.get("aiBillingTier") == "managed":
+            if await self._charge("ai-extraction", count=1):
+                return {"ai-extraction": 1}
+            return {}
+
         if await self._charge("image-processed", count=1):
             return {"image-processed": 1}
         return {}

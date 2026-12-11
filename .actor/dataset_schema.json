@@ -26,7 +26,19 @@
       },
       "receipt": {
         "type": ["object", "null"],
-        "description": "Optional heuristic receipt/invoice structured extraction"
+        "description": "Optional heuristic or AI-extracted receipt/invoice structured data"
+      },
+      "documentType": {
+        "type": ["string", "null"],
+        "description": "AI-classified document type (receipt, invoice, form, table, handwritten, general)"
+      },
+      "structuredData": {
+        "type": ["object", "null"],
+        "description": "Pro AI multimodal structured JSON extraction (vendor, date, totals, lineItems, tables)"
+      },
+      "extractionMode": {
+        "type": ["string", "null"],
+        "description": "Extraction mode used (local_tesseract, heuristic, or ai_gemini_flash)"
       },
       "metadata": {
         "type": "object",

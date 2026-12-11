@@ -63,6 +63,15 @@ MCP_TOOLS = [
                     "default": True,
                     "description": "Apply grayscale & autocontrast preprocessing before OCR.",
                 },
+                "aiStructuredMode": {
+                    "type": "boolean",
+                    "default": False,
+                    "description": "Enable Pro AI multimodal extraction (Gemini 2.5 Flash) for handwriting, complex tables, and structured receipts/invoices ($0.02/image managed, or standard $0.005/image with BYOK geminiApiKey).",
+                },
+                "geminiApiKey": {
+                    "type": "string",
+                    "description": "Optional Bring-Your-Own Gemini API key (BYOK) for aiStructuredMode (never logged or returned).",
+                },
                 "timeoutSeconds": {
                     "type": "integer",
                     "default": DEFAULT_TIMEOUT_SECONDS,
@@ -90,11 +99,16 @@ def _options_from_payload(payload: dict[str, Any]) -> OcrOptions:
     raw_langs = payload.get("languages", "eng")
     if not isinstance(raw_langs, str):
         raise ValueError("Field 'languages' must be a string.")
+    raw_key = payload.get("geminiApiKey")
+    if raw_key is not None and not isinstance(raw_key, str):
+        raise ValueError("Field 'geminiApiKey' must be a string.")
     return OcrOptions(
         languages=raw_langs,
         enable_barcode=bool(payload.get("enableBarcode", True)),
         extract_receipt=bool(payload.get("extractReceipt", False)),
         auto_preprocess=bool(payload.get("autoPreprocess", True)),
+        ai_structured_mode=bool(payload.get("aiStructuredMode", False)),
+        gemini_api_key=raw_key,
         timeout_seconds=_parse_int_field(payload, "timeoutSeconds", DEFAULT_TIMEOUT_SECONDS),
     )
 

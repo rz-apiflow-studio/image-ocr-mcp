@@ -46,6 +46,19 @@
       "description": "Apply lightweight Pillow grayscale + autocontrast preprocessing before OCR to improve accuracy on photos and scans.",
       "default": true
     },
+    "aiStructuredMode": {
+      "title": "Pro AI Multimodal Extraction (Gemini 2.5 Flash)",
+      "type": "boolean",
+      "description": "Enable optional Pro AI multimodal extraction for handwriting, complex tables, and high-accuracy structured receipts/invoices ($0.02/image managed, or $0.005/image with your own geminiApiKey). Automatically falls back to local Tesseract OCR on API error with zero AI surcharge.",
+      "default": false
+    },
+    "geminiApiKey": {
+      "title": "Gemini API Key (Optional BYOK)",
+      "type": "string",
+      "description": "Optional Bring-Your-Own Google Gemini API key when aiStructuredMode is enabled (encrypted secret; never logged or returned in output). Leave blank to use managed Pro AI extraction.",
+      "editor": "textfield",
+      "isSecret": true
+    },
     "timeoutSeconds": {
       "title": "Download Timeout (seconds)",
       "type": "integer",

@@ -50,12 +50,17 @@ async def _run_batch(actor_input: dict[str, Any], billing: BillingManager) -> No
     except (ValueError, TypeError):
         timeout_val = DEFAULT_TIMEOUT_SECONDS
 
+    raw_gemini_key = actor_input.get("geminiApiKey")
+    gemini_key = str(raw_gemini_key).strip() if isinstance(raw_gemini_key, str) and raw_gemini_key.strip() else None
+
     try:
         options = OcrOptions(
             languages=str(actor_input.get("languages") or "eng"),
             enable_barcode=bool(actor_input.get("enableBarcode", True)),
             extract_receipt=bool(actor_input.get("extractReceipt", False)),
             auto_preprocess=bool(actor_input.get("autoPreprocess", True)),
+            ai_structured_mode=bool(actor_input.get("aiStructuredMode", False)),
+            gemini_api_key=gemini_key,
             timeout_seconds=timeout_val,
         )
     except ImageValidationError as exc:

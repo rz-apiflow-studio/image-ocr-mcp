@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 # Hard resource limits for 512MB RAM / 0.125 vCPU operation
@@ -87,11 +87,16 @@ class OcrOptions:
     enable_barcode: bool = True
     extract_receipt: bool = False
     auto_preprocess: bool = True
+    ai_structured_mode: bool = False
+    gemini_api_key: str | None = field(default=None, repr=False)
     timeout_seconds: int = DEFAULT_TIMEOUT_SECONDS
 
     def __post_init__(self) -> None:
         self.languages = validate_languages(self.languages)
         self.timeout_seconds = max(5, min(int(self.timeout_seconds), 60))
+        if self.gemini_api_key is not None:
+            cleaned = str(self.gemini_api_key).strip()
+            self.gemini_api_key = cleaned or None
 
 
 def normalize_ocr_text(text: str) -> str:
@@ -123,6 +128,9 @@ def build_error_result(
         "markdown": "",
         "barcodes": [],
         "receipt": None,
+        "documentType": None,
+        "structuredData": None,
+        "extractionMode": None,
         "metadata": {
             "format": "unknown",
             "width": 0,
@@ -134,6 +142,8 @@ def build_error_result(
             "wordCount": 0,
             "lineCount": 0,
             "barcodeCount": 0,
+            "aiExtractionUsed": False,
+            "aiBillingTier": None,
             "warnings": [],
             "processingMs": max(0, int(processing_ms)),
         },
