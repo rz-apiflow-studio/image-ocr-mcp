@@ -1,4 +1,4 @@
-name: Deploy to Apify
+name: Test and Trigger Apify Build
 
 on:
   push:
@@ -12,6 +12,10 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Install system OCR & barcode dependencies
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends libzbar0 tesseract-ocr
 
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
@@ -30,10 +34,16 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Push Actor to Apify
-        uses: apify/push-actor-action@v1
-        with:
-          apify_token: ${{ secrets.APIFY_TOKEN }}
+      - name: Trigger Apify Cloud Build (GIT_REPO)
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+        run: |
+          if [ -z "${APIFY_TOKEN}" ]; then
+            echo "ERROR: APIFY_TOKEN secret is not configured." >&2
+            exit 1
+          fi
+          curl -fsS -X POST \
+            -H "Authorization: Bearer ${APIFY_TOKEN}" \
+            "https://api.apify.com/v2/acts/3GoOx1zDLo6l8wwcv/builds?version=0.1" \
+            -o /tmp/apify_build.json
+          python3 -c 'import json; d=json.load(open("/tmp/apify_build.json"))["data"]; print("Triggered Apify Build:", d["id"], "status:", d["status"])'
